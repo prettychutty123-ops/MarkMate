@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarkMate 🎓</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <div class="logo">🎓</div>
+        <h1>MarkMate</h1>
+        <p>Student Marks & Percentage Calculator</p>
+    </div>
+
+    <div class="card">
+
+        <h2>Enter Your Marks</h2>
+        <p class="subtitle">Enter marks for each subject (0 - 100)</p>
+
+        <div class="subjects">
+
+            <div class="subject">
+                <input type="text" id="Subject1" placeholder="Subject Name">
+                <input type="number" id="mark1" min="0" max="100" placeholder="0 - 100">
+            </div>
+
+            <div class="subject">
+                <input type="text" id="Subject2" placeholder="Subject Name">
+                <input type="number" id="mark2" min="0" max="100" placeholder="0 - 100">
+            </div>
+
+            <div class="subject">
+                <input type="text" id="Subject3" placeholder="Subject Name">
+                <input type="number" id="mark3" min="0" max="100" placeholder="0 - 100">
+            </div>
+
+            <div class="subject">
+                <input type="text" id="Subject4" placeholder="Subject Name">
+                <input type="number" id="mark4" min="0" max="100" placeholder="0 - 100">
+            </div>
+
+            <div class="subject">
+                <input type="text" id="Subject5" placeholder="Subject Name">
+                <input type="number" id="mark5" min="0" max="100" placeholder="0 - 100">
+            </div>
+
+        </div>
+
+        <button onclick="calculateResult()">Calculate Result</button>
+        <button onclick="saveResult()" class="save-btn">📌save Result</button>
+        <button onclick="viewSavedResults()" class="save-btn">
+    📁 View Saved results
+        </button>
+        <div class="saved-result" id="savedResultsSection" style="display: none;">
+            <button onclick="closeSavedResults()"
+            class="close-btn">❌</button>
+    <h3>📁 Saved Results</h3>
+    <div id="savedResults"></div>
+</div>
+
+    
+
+</div>
+        <button onclick="resetForm()" class="reset-btn">&#x1F504; Reset</button>
+
+        <div class="result-box">
+    <h2>📊 Your Result</h2>
+
+    <div class="result-cards">
+
+        <div class="result-card">
+            <div class="result-icon">🏆</div>
+            <span>Total Marks</span>
+            <strong id="totalMarks">-</strong>
+        </div>
+
+        <div class="result-card">
+            <div class="result-icon">📊</div>
+            <span>Percentage</span>
+            <strong id="percentage">-</strong>
+        </div>
+        
+
+        <div class="result-card">
+            <div class="result-icon">⭐</div>
+            <span>Grade</span>
+            <strong id="grade">-</strong>
+        </div>
+
+        <div class="result-card">
+            <div class="result-icon">✅</div>
+            <span>Result</span>
+            <strong id="passFail">-</strong>
+        </div>
+
+    </div>
+<div class="marks-summary">
+    <h3>📚 Subject-wise Marks</h3>
+
+    <div id="marksTable"></div>
+</div>
+<div class="progress-section">
+    <h3>📈 Performance</h3>
+    <p id="performance">-</p>
+
+    <div class="progress-bar">
+        <div id="progressFill"></div>
+    </div>
+
+    <p id="progressText">0%</p>
+</div>
+    
+    <p id="resultMessage">
+        Enter your marks and click Calculate Result.
+    </p>
+</div>
+        </div>
+
+    </div>
+
+</div>
+
+
+   
+
+   
+
+    <script>
+        
+function calculateResult() {
+
+    let mark1 = Number(document.getElementById("mark1").value);
+    let mark2 = Number(document.getElementById("mark2").value);
+    let mark3 = Number(document.getElementById("mark3").value);
+    let mark4 = Number(document.getElementById("mark4").value);
+    let mark5 = Number(document.getElementById("mark5").value);
+
+    let subject1 = document.getElementById("Subject1").value || "Mathematics";
+    let subject2 = document.getElementById("Subject2").value || "Physics";
+    let subject3 = document.getElementById("Subject3").value || "Chemistry";
+    let subject4 = document.getElementById("Subject4").value || "English";
+    let subject5 = document.getElementById("Subject5").value || "Computer Science";
+
+    // Validate marks
+    if (
+        mark1 < 0 || mark1 > 100 ||
+        mark2 < 0 || mark2 > 100 ||
+        mark3 < 0 || mark3 > 100 ||
+        mark4 < 0 || mark4 > 100 ||
+        mark5 < 0 || mark5 > 100
+    ) {
+        document.getElementById("resultMessage").innerHTML =
+            "⚠️ Please enter marks between 0 and 100.";
+        return;
+    }
+
+    // Calculate
+    let total = mark1 + mark2 + mark3 + mark4 + mark5;
+    let percentage = total / 5;
+    document.getElementById("progressFill").style.width = percentage + "%";
+document.getElementById("progressText").innerText = percentage.toFixed(1) + "%";
+
+    // Grade
+    let grade;
+
+    if (percentage >= 90) {
+        grade = "A+";
+    } else if (percentage >= 80) {
+        grade = "A";
+    } else if (percentage >= 70) {
+        grade = "B";
+    } else if (percentage >= 60) {
+        grade = "C";
+    } else if (percentage >= 50) {
+        grade = "D";
+    } else {
+        grade = "F";
+    }
+
+    // Performance
+    let performance;
+
+    if (percentage >= 90) {
+        performance = "Excellent 🌟";
+    } else if (percentage >= 75) {
+        performance = "Very Good 👍";
+    } else if (percentage >= 60) {
+        performance = "Good 🙂";
+    } else if (percentage >= 50) {
+        performance = "Average 😐";
+    } else {
+        performance = "Needs Improvement 📚";
+    }
+
+    // Pass / Fail
+    let passFail;
+
+    if (percentage >= 40) {
+        passFail = "PASS ✅";
+    } else {
+        passFail = "FAIL ❌";
+    }
+
+    // Result cards
+    document.getElementById("totalMarks").innerHTML = total + "/500";
+
+    document.getElementById("percentage").innerHTML =
+        percentage.toFixed(1) + "%";
+
+    document.getElementById("grade").innerHTML = grade;
+
+    document.getElementById("passFail").innerHTML = passFail;
+
+    document.getElementById("performance").innerHTML = performance;
+
+    // Performance progress bar
+    document.getElementById("progressFill").style.width =
+        percentage + "%";
+
+    document.getElementById("progressText").innerHTML =
+        percentage.toFixed(1) + "%";
+
+   // Subject-wise Marks
+document.getElementById("marksTable").innerHTML = `
+    <div class="marks-row header-row">
+        <strong>Subject</strong>
+        <strong>Marks</strong>
+    </div>
+
+    <div class="marks-row">
+        <span>${subject1}</span>
+        <span>${mark1}/100</span>
+    </div>
+
+    <div class="marks-row">
+        <span>${subject2}</span>
+        <span>${mark2}/100</span>
+    </div>
+
+    <div class="marks-row">
+        <span>${subject3}</span>
+        <span>${mark3}/100</span>
+    </div>
+
+    <div class="marks-row">
+        <span>${subject4}</span>
+        <span>${mark4}/100</span>
+    </div>
+
+    <div class="marks-row">
+        <span>${subject5}</span>
+        <span>${mark5}/100</span>
+    </div>
+    
+`;
+
+    // Message
+    document.getElementById("resultMessage").innerHTML =
+        "🎉 Your result has been calculated successfully!";
+        showSavedResult();
+
+    // Pass/Fail color
+    const resultElement = document.getElementById("passFail");
+
+    if (percentage >= 40) {
+        resultElement.style.color = "green";
+    } else {
+        resultElement.style.color = "red";
+    }
+}
+function saveResult() {
+
+    const result = {
+        subject1: document.getElementById("Subject1").value || "Mathematics",
+        mark1: document.getElementById("mark1").value,
+
+        subject2: document.getElementById("Subject2").value || "Physics",
+        mark2: document.getElementById("mark2").value,
+
+        subject3: document.getElementById("Subject3").value || "Chemistry",
+        mark3: document.getElementById("mark3").value,
+
+        subject4: document.getElementById("Subject4").value || "English",
+        mark4: document.getElementById("mark4").value,
+
+        subject5: document.getElementById("Subject5").value || "Computer Science",
+        mark5: document.getElementById("mark5").value,
+
+        total: document.getElementById("totalMarks").innerText,
+        percentage: document.getElementById("percentage").innerText,
+        grade: document.getElementById("grade").innerText,
+        result: document.getElementById("passFail").innerText,
+        performance: document.getElementById("performance").innerText
+    };
+
+    localStorage.setItem("savedResult", JSON.stringify(result));
+
+    document.getElementById("resultMessage").innerHTML =
+        "💾 Result saved successfully!";
+
+    showSavedResult();
+}
+function viewSavedResults() {
+    const section = document.getElementById("savedResultsSection");
+    const saved = localStorage.getItem("savedResult");
+
+    if (saved) {
+        const result = JSON.parse(saved);
+
+        section.style.display = "block";
+
+        document.getElementById("savedResults").innerHTML = `
+            <p>📚 ${result.subject1}: ${result.mark1}/100</p>
+            <p>📚 ${result.subject2}: ${result.mark2}/100</p>
+            <p>📚 ${result.subject3}: ${result.mark3}/100</p>
+            <p>📚 ${result.subject4}: ${result.mark4}/100</p>
+            <p>📚 ${result.subject5}: ${result.mark5}/100</p>
+            <p>🏆 Total: ${result.total}</p>
+            <p>📊 Percentage: ${result.percentage}</p>
+            <p>🏅 Grade: ${result.grade}</p>
+            <p>✅ Result: ${result.result}</p>
+            <p>📈 Performance: ${result.performance}</p>
+        `;
+    } else {
+        section.style.display = "block";
+
+        document.getElementById("savedResults").innerHTML =
+            "No saved results yet.";
+    }
+}
+function closeSavedResults() {
+    document.getElementById("savedResultsSection").style.display = "none";
+}
+function resetForm() {
+    document.getElementById("mark1").value = "";
+    document.getElementById("mark2").value = "";
+    document.getElementById("mark3").value = "";
+    document.getElementById("mark4").value = "";
+    document.getElementById("mark5").value = "";
+
+    document.getElementById("Subject1").value = "";
+    document.getElementById("Subject2").value = "";
+    document.getElementById("Subject3").value = "";
+    document.getElementById("Subject4").value = "";
+    document.getElementById("Subject5").value = "";
+
+    document.getElementById("totalMarks").innerHTML = "-";
+    document.getElementById("percentage").innerHTML = "-";
+    document.getElementById("grade").innerHTML = "-";
+    document.getElementById("passFail").innerHTML = "-";
+
+    document.getElementById("performance").innerHTML = "-";
+
+    document.getElementById("progressFill").style.width = "0%";
+    document.getElementById("progressText").innerHTML = "0%";
+
+    document.getElementById("marksTable").innerHTML = "";
+
+    document.getElementById("resultMessage").innerHTML =
+        "Enter your marks and click Calculate Result.";
+
+    document.getElementById("savedResultsSection").style.display = "none";
+
+}
+
+function showSavedResult() {
+
+    const saved = localStorage.getItem("savedResult");
+
+    if (!saved) {
+        document.getElementById("savedResults").innerHTML =
+            "No saved results yet.";
+        return;
+    }
+
+    const result = JSON.parse(saved);
+
+    document.getElementById("savedResults").innerHTML = `
+        <div class="saved-card">
+
+            <p><strong>📚 ${result.subject1}</strong> : ${result.mark1}/100</p>
+            <p><strong>📚 ${result.subject2}</strong> : ${result.mark2}/100</p>
+            <p><strong>📚 ${result.subject3}</strong> : ${result.mark3}/100</p>
+            <p><strong>📚 ${result.subject4}</strong> : ${result.mark4}/100</p>
+            <p><strong>📚 ${result.subject5}</strong> : ${result.mark5}/100</p>
+
+            <hr>
+
+            <p><strong>🏆 Total:</strong> ${result.total}</p>
+            <p><strong>📊 Percentage:</strong> ${result.percentage}</p>
+            <p><strong>⭐ Grade:</strong> ${result.grade}</p>
+            <p><strong>✅ Result:</strong> ${result.result}</p>
+            <p><strong>📈 Performance:</strong> ${result.performance}</p>
+
+        </div>
+    `;
+}
+
+function viewSavedResults() {
+    document.getElementById("savedResultsSection").style.display = "block";
+}
+
+function closeSavedResults() {
+    document.getElementById("savedResultsSection").style.display = "none";
+}
+
+    </script>
+
+</body>
+</html>
